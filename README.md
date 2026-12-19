@@ -24,6 +24,10 @@ Prepending takes constant time. Reversal visits every node once and uses a fixed
 
 Try prepending a second 20 before the first three-node reversal. Predict the new order before running it.
 
+## Can two nodes hold the same number?
+
+Yes. Prepending 10, then 20, then another 20 creates three distinct nodes. Reversal changes the direction of each link while keeping the values intact. The result is `10 -> 20 -> 20 -> null`. Adding 5 now puts it before 10, which also checks that the head moved correctly.
+
 ## Automated checks
 
-Run `python3 check.py` with Python 3.9+ and JDK 21 on your PATH. The script compiles all Java sources in a temporary directory and compares selected console runs with expected results. GitHub Actions runs the same checks on pushes and pull requests.
+Run `python3 check.py` with Python 3.9+ and JDK 21 on your PATH. The script compiles all Java sources in a temporary directory and runs [boundary checks](tests/BoundaryChecks.java) with assertions enabled and compares selected console runs with expected results. GitHub Actions runs the same checks on pushes and pull requests.
